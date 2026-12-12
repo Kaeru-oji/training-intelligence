@@ -17,7 +17,17 @@ from src.visualisation import (
 st.set_page_config(layout="wide")
 st.title("Running Performance")
 
-df = transform_activities(load_sheet("Activities"))
+try:
+    df = transform_activities(
+        load_sheet("Activities")
+    )
+
+except Exception:
+    st.error(
+        "Unable to load activity data. "
+        "Please check the data source and configuration."
+    )
+    st.stop()
 
 runs = df[
     df["Sport"].eq("Running")

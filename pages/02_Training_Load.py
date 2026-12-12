@@ -11,7 +11,17 @@ from src.visualisation import style_chart
 st.set_page_config(layout="wide")
 st.title("Training Load")
 
-df = transform_activities(load_sheet("Activities"))
+try:
+    df = transform_activities(
+        load_sheet("Activities")
+    )
+
+except Exception:
+    st.error(
+        "Unable to load activity data. "
+        "Please check the data source and configuration."
+    )
+    st.stop()
 
 if df.empty:
     st.info("No activities recorded.")
